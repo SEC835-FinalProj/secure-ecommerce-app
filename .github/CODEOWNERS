@@ -1,0 +1,3 @@
+# Require a review from the reviewers team on every change.
+# This activates once the 'reviewers' team exists in the SEC835-FinalProj org.
+*   @SEC835-FinalProj/reviewers
