@@ -26,6 +26,9 @@ def login():
         return jsonify({"error": "invalid input"}), 400
     if not username or not password:
         return jsonify({"error": "username and password are required"}), 400
+    # Bound input length to reduce abuse from oversized payloads.
+    if len(username) > 100 or len(password) > 200:
+        return jsonify({"error": "input too long"}), 400
 
     # Real authentication (parameterized DB lookup, hashed password check) would
     # go here. Placeholder response only.
